@@ -1,21 +1,18 @@
-"""One-Liner Laughs - a beginner's joke, one sentence."""
+"""A light one-liner joke entry for the beginner laughs bounty."""
 
 import os
 
-# The suitcase took the news badly, and honestly, who can blame it.
-ENTRY = "I told my suitcase there would be no vacation this year. Now I'm dealing with emotional baggage."
+punchline = (
+    "I told my suitcase there would be no vacation this year. "
+    "Now I'm dealing with emotional baggage."
+)
 
+if "\n" in punchline:
+    raise AssertionError("joke should be a single line")
+if len(punchline) > 140:
+    raise AssertionError("joke exceeds 140 characters")
 
-def write_entry():
-    # One line only, and it must fit the bounty's limit.
-    assert "\n" not in ENTRY
-    assert 0 < len(ENTRY) <= 140
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-
-
-if __name__ == "__main__":
-    write_entry()
+out_folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_folder, exist_ok=True)
+with open(os.path.join(out_folder, "entry.txt"), "w", encoding="utf-8") as handle:
+    handle.write(punchline)
